@@ -138,7 +138,7 @@ const RK=['1°','2°','3°'];
 const AW={gran:'Gran Campeón de Navidad',a:'Campeón de Adultos',j:'Campeón Juvenil'};
 const SUB={gran:'Ganador de la votación combinada',a:'El favorito de los adultos',j:'El favorito de los jóvenes'};
 const PHASES={inscripcion:'Inscripción abierta',votacion:'Votación abierta',desempate:'Desempate en curso',cerrada:'Votación cerrada'};
-let S=null,R=null,lastSig='',fails=0;
+let S=null,R=null,lastSig='',fails=0,ver='';
 let V={step:0,jury:'',voter:'',picks:[],own:[]};
 let lastTicket=null,showAuthors=false,photoData='';
 const app=document.getElementById('app'),layer=document.getElementById('layer');
@@ -170,7 +170,8 @@ function modal(html,onOk,okText='Confirmar',danger){
 /* ---------- sincronización ---------- */
 async function poll(){
   try{
-    const n=await api('state');fails=0;document.getElementById('net').hidden=true;
+    const n=await api('state'+(ver&&S?'&v='+encodeURIComponent(ver):''));fails=0;document.getElementById('net').hidden=true;
+    if(n.same)return;ver=n.v||'';delete n.v;
     const sig=JSON.stringify(n);if(sig===lastSig)return;
     const first=!S;S=n;lastSig=sig;
     if(route()==='anfitrion'&&pin)await loadR();
@@ -178,8 +179,9 @@ async function poll(){
   }catch(e){if(++fails>1)document.getElementById('net').hidden=false;if(!S){app.innerHTML=`<div class="box"><h2>No se pudo cargar</h2><p class="muted">${esc(e.message)}</p></div>`}}
 }
 async function loadR(){try{R=await api('admin',{pin,op:'results'})}catch(e){if(e.status===401){pin='';store('s','pin',null);R=null}}}
-function busy(){const r=route();return layer.innerHTML||r==='inscribir'&&!lastTicket||(r==='votar'&&V.step!==9)}
-function softRender(force){updHeader();if(force||!busy())render();else if(route()==='votar'&&V.step===0&&!S.tb&&S.phase!=='votacion')render()}
+function busy(){if(layer.innerHTML)return true;const r=route(),f=!!document.getElementById('f');
+  return (r==='inscribir'&&f)||(r==='votar'&&(V.step===1||f))||(r==='anfitrion'&&f)}
+function softRender(force){updHeader();if(force||!busy())render()}
 
 /* ---------- vistas ---------- */
 function updHeader(){
@@ -290,6 +292,8 @@ function vVote(){
 }
 
 /* ---------- anfitrión ---------- */
+let qrP=null;
+function loadQR(){return qrP||(qrP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=ok;sc.onerror=()=>{qrP=null;no()};document.head.append(sc)}))}
 async function op(o,extra){try{const r=await api('admin',{pin,op:o,...extra});await poll();await loadR();render();return r}catch(e){toast(e.message);if(e.status===401){pin='';store('s','pin',null);render()}return null}}
 function vAdmin(){
   if(!pin||!R){
@@ -329,9 +333,16 @@ function vAdmin(){
     <p class="note">Se ve quién votó, no a quién votó. Podés anular un voto si alguien votó dos veces con otro nombre.</p>
     <table class="tbl"><tbody>${R.voters.map(v=>`<tr><td>${esc(v.voter)}</td><td class="muted">${v.jury==='a'?'Adulto':'Juvenil'}</td><td style="text-align:right"><button data-dv="${esc(v.key)}" data-vn="${esc(v.voter)}">Anular</button></td></tr>`).join('')||'<tr><td class="muted">Nadie votó todavía.</td></tr>'}</tbody></table>
   </div>
+  <div class="sect"><h2>Compartir con la familia</h2>
+    <p class="muted">Mandá este link por WhatsApp o mostrá el código QR para que lo escaneen con la cámara.</p>
+    <div class="row" style="align-items:flex-start"><div><p style="font-weight:800;word-break:break-all;margin:0 0 10px" id="lnk"></p><button id="cpl">Copiar link</button></div>
+    <div id="qr" style="flex:0 0 auto;background:#fff;padding:12px;border-radius:14px;width:max-content"></div></div></div>
   <div class="sect"><h2>Herramientas</h2><div class="row"><button id="bk">Copiar respaldo</button><button id="nw" class="pri">Empezar de cero</button></div>
     <p class="note">El respaldo copia todos los datos como texto, por si querés guardarlos de recuerdo.</p></div>`;
   const $=id=>document.getElementById(id);
+  const link=location.origin+'/';$('lnk').textContent=link;
+  $('cpl').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Link copiado')}catch(e){toast('Copialo a mano: '+link)}};
+  loadQR().then(()=>{if(window.QRCode&&$('qr')){$('qr').innerHTML='';new QRCode($('qr'),{text:link,width:180,height:180,colorDark:'#0e4d3a',colorLight:'#ffffff'})}}).catch(()=>{$('qr').hidden=true});
   $('lock').onclick=()=>{pin='';R=null;store('s','pin',null);showAuthors=false;location.hash='#inicio'};
   $('auth').onclick=()=>{showAuthors=!showAuthors;render()};
   $('rf').onclick=async()=>{await poll();await loadR();render()};
