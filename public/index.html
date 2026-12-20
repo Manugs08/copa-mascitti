@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e4d3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<title>Copa Navideña del Sabor 2026 · Familia Mascitti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a231b);--ink:light-dark(#12261f,#f3f7f4);--soft:light-dark(#5b6e66,#a9bdb4);--pine:#0e4d3a;--pine2:light-dark(#e8f2ee,#123629);--red:#d7263d;--gold:#f2b632;--line:light-dark(#dbe6e1,#1f4a3b);--card:light-dark(#ffffff,#0f2e24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:800;background:var(--pine2);color:var(--ink)}
+button.pri{background:var(--red);color:#fff}button.gold{background:var(--gold);color:#1d1400}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.dish:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+label{font-weight:800;display:block;margin:14px 0 6px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.muted{color:var(--soft)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+header .wrap{padding-top:22px;padding-bottom:0;position:relative}
+header h1{font-size:clamp(32px,7vw,52px)}
+header h1 b{color:var(--gold);font-weight:400}
+header p{margin:6px 0 16px;opacity:.85;font-weight:600}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.5}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:14px 14px 0 0;opacity:.8}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+.pill{display:inline-block;background:var(--gold);color:#1d1400;border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px}
+</style>
+<header>
+<svg class="snow" aria-hidden="true" width="100%" height="100%"><defs><pattern id="s" width="90" height="90" patternUnits="userSpaceOnUse"><circle cx="12" cy="18" r="2" fill="#fff"/><circle cx="60" cy="40" r="1.5" fill="#fff"/><circle cx="35" cy="75" r="2.4" fill="#fff"/><circle cx="80" cy="8" r="1.2" fill="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#s)"/></svg>
+<div class="wrap">
+<span class="pill" id="phasePill">Cargando…</span> <span class="pill" id="net" hidden style="background:#fff;color:#d7263d">Sin conexión</span>
+<h1>Copa Navideña <b>del Sabor</b> 2026</h1>
+<p>Navidad Familia Mascitti · torneo gastronómico · voto secreto</p>
+<nav id="nav">
+<a href="#inicio" data-r="inicio">Inicio</a>
+<a href="#inscribir" data-r="inscribir">Inscribir plato</a>
+<a href="#votar" data-r="votar">Votar</a>
+<a href="#anfitrion" data-r="anfitrion">Anfitrión</a>
+</nav>
+</div>
+</header>
+
+<style>
+main{padding:24px 0 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h2{font-size:clamp(30px,5vw,44px);margin-bottom:10px}
+.big{display:grid;gap:12px;margin-top:18px}
+.big button{font-size:19px;min-height:60px;text-align:left;padding:14px 20px}
+.big button small{display:block;font-weight:600;font-size:14px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--pine2);border-radius:16px;padding:14px}
+.stat b{font-family:'Lilita One';font-size:34px;font-weight:400;display:block;line-height:1}
+.stat span{font-size:14px;color:var(--soft);font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+@media(max-width:620px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rule{border:2px solid var(--line);border-radius:16px;padding:14px}
+.rule h3{font-size:22px;color:var(--red);margin-bottom:4px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;max-width:620px}
+.box h2{font-size:32px;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 200px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:14px}
+.check input{width:24px;height:24px;flex:none;margin-top:2px}
+.photo-pick{display:flex;gap:12px;align-items:center}
+.photo-pick img{width:84px;height:84px;object-fit:cover;border-radius:12px}
+.ticket{text-align:center;padding:30px 20px;background:var(--pine);color:#fff;border-radius:24px;max-width:520px}
+.ticket .num{font-family:'Lilita One';font-size:120px;line-height:1;color:var(--gold)}
+.jury{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.jury button{min-height:120px;font-size:22px;font-family:'Lilita One';font-weight:400;border:3px solid transparent}
+.jury button small{display:block;font-family:Nunito;font-weight:600;font-size:15px}
+.jury button.sel{border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0 120px}
+.dish{position:relative;background:var(--card);border:3px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;min-height:0;font-weight:600;display:flex;flex-direction:column}
+.dish .ph{aspect-ratio:4/3;background:var(--pine2);display:grid;place-items:center;font-family:'Lilita One';font-size:54px;color:var(--pine)}
+:root[data-theme=dark] .dish .ph{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dish .ph{color:var(--gold)}}
+.dish .ph img{width:100%;height:100%;object-fit:cover}
+.dish .tx{padding:10px 12px}
+.dish .tx b{display:block;font-size:17px}
+.dish .n{position:absolute;top:8px;left:8px;background:var(--pine);color:#fff;border-radius:10px;padding:2px 9px;font-weight:800}
+.dish .rk{position:absolute;top:8px;right:8px;border-radius:99px;width:44px;height:44px;display:grid;place-items:center;font-family:'Lilita One';font-size:20px;color:#1d1400}
+.dish.r0{border-color:var(--gold)}.dish.r0 .rk{background:var(--gold)}
+.dish.r1{border-color:#b8c4cc}.dish.r1 .rk{background:#d4dde3}
+.dish.r2{border-color:#c98a52}.dish.r2 .rk{background:#e0a56f}
+.dish.own{opacity:.4}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--pine);color:#fff;padding:12px 0;z-index:5}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar .picks{flex:1 1 260px;display:flex;gap:8px;flex-wrap:wrap}
+.bar .picks span{background:rgba(255,255,255,.14);border-radius:10px;padding:4px 10px;font-weight:800}
+</style>
+<main><div class="wrap" id="app" aria-live="polite"><p class="muted">Cargando la Copa…</p></div></main>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;margin-top:10px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{font-size:14px;color:var(--soft)}
+.meter{height:10px;background:var(--pine2);border-radius:99px;overflow:hidden;min-width:60px}
+.meter i{display:block;height:100%;background:var(--red)}
+.sect{margin-top:28px}
+.sect h2{font-size:28px;margin-bottom:8px}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.phase{grid-template-columns:minmax(0,1fr)}}
+.phase button.on{background:var(--pine);color:#fff}
+.awards{display:grid;gap:16px;margin-top:16px}
+.award{background:var(--pine);color:#fff;border-radius:24px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.award.gran{background:var(--red)}
+.award .cup{font-family:'Lilita One';font-size:64px;color:var(--gold);line-height:1}
+.award h3{font-size:26px}
+.award .who{font-size:clamp(24px,5vw,38px);font-family:'Lilita One';margin-top:6px}
+.award img{width:100%;max-width:280px;border-radius:14px;margin-top:10px;display:block}
+.award button{margin-top:10px;background:var(--gold);color:#1d1400}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:20;padding:18px}
+.modal{background:var(--bg);border-radius:20px;padding:22px;max-width:440px;width:100%}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#111;color:#fff;padding:12px 18px;border-radius:14px;z-index:30;font-weight:700;max-width:90vw}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+</style>
+<div id="layer"></div>
+
+<script>
+{
+const RK=['1°','2°','3°'];
+const AW={gran:'Gran Campeón de Navidad',a:'Campeón de Adultos',j:'Campeón Juvenil'};
+const SUB={gran:'Ganador de la votación combinada',a:'El favorito de los adultos',j:'El favorito de los jóvenes'};
+const PHASES={inscripcion:'Inscripción abierta',votacion:'Votación abierta',desempate:'Desempate en curso',cerrada:'Votación cerrada'};
+let S=null,R=null,lastSig='',fails=0;
+let V={step:0,jury:'',voter:'',picks:[],own:[]};
+let lastTicket=null,showAuthors=false,photoData='';
+const app=document.getElementById('app'),layer=document.getElementById('layer');
+const store=(t,k,v)=>{try{const s=t==='s'?sessionStorage:localStorage;if(v===undefined)return s.getItem('copa_'+k);if(v===null)s.removeItem('copa_'+k);else s.setItem('copa_'+k,v)}catch(e){return null}};
+let pin=store('s','pin')||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const route=()=>(location.hash||'#inicio').slice(1);
+const byId=id=>S?.dishes.find(d=>d.id===id);
+const comp=()=>(S?.dishes||[]).filter(d=>!d.exh);
+const photoUrl=d=>d.photo?'/api/copa?a=photo&id='+encodeURIComponent(d.id):'';
+const cooksTxt=c=>(c||[]).join(' y ');
+
+async function api(a,body){
+  let r;
+  try{r=await fetch('/api/copa?a='+a,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'})}
+  catch(e){throw new Error('Sin conexión. Revisá internet y probá de nuevo.')}
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){const er=new Error(j.error||'Algo falló. Probá de nuevo.');er.status=r.status;throw er}
+  return j;
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3500)}
+function modal(html,onOk,okText='Confirmar',danger){
+  layer.innerHTML=`<div class="overlay"><div class="modal">${html}<div class="row" style="margin-top:18px"><button id="mNo">Cancelar</button><button id="mOk" class="${danger?'pri':'gold'}">${esc(okText)}</button></div></div></div>`;
+  document.getElementById('mNo').onclick=()=>layer.innerHTML='';
+  document.getElementById('mOk').onclick=async()=>{const b=document.getElementById('mOk');b.disabled=true;try{if(await onOk()!==false)layer.innerHTML=''}finally{b.disabled=false}};
+  layer.querySelector('input,textarea')?.focus();
+}
+
+/* ---------- sincronización ---------- */
+async function poll(){
+  try{
+    const n=await api('state');fails=0;document.getElementById('net').hidden=true;
+    const sig=JSON.stringify(n);if(sig===lastSig)return;
+    const first=!S;S=n;lastSig=sig;
+    if(route()==='anfitrion'&&pin)await loadR();
+    softRender(first);
+  }catch(e){if(++fails>1)document.getElementById('net').hidden=false;if(!S){app.innerHTML=`<div class="box"><h2>No se pudo cargar</h2><p class="muted">${esc(e.message)}</p></div>`}}
+}
+async function loadR(){try{R=await api('admin',{pin,op:'results'})}catch(e){if(e.status===401){pin='';store('s','pin',null);R=null}}}
+function busy(){const r=route();return layer.innerHTML||r==='inscribir'&&!lastTicket||(r==='votar'&&V.step!==9)}
+function softRender(force){updHeader();if(force||!busy())render();else if(route()==='votar'&&V.step===0&&!S.tb&&S.phase!=='votacion')render()}
+
+/* ---------- vistas ---------- */
+function updHeader(){
+  document.getElementById('phasePill').textContent=S?PHASES[S.phase]:'Cargando…';
+  const r=route();document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+}
+function render(){
+  updHeader();if(!S){app.innerHTML='<p class="muted">Cargando la Copa…</p>';return}
+  ({inicio:vHome,inscribir:vReg,votar:vVote,anfitrion:vAdmin}[route()]||vHome)();
+}
+function awardHtml(k,list,adminBtn){
+  const cls='award'+(k==='gran'?' gran':'');
+  if(!list||!list.length)return `<div class="${cls}"><div class="cup">?</div><div><h3>${esc(AW[k])}</h3><p style="margin:4px 0 0;opacity:.85">${SUB[k]}</p>${adminBtn||''}</div></div>`;
+  return `<div class="${cls}"><div class="cup">★</div><div><h3>${esc(AW[k])}${list.length>1?' · compartido':''}</h3>
+    ${list.map(d=>`<div class="who">N° ${esc(d.num)} · ${esc(d.name)}</div><div style="font-weight:800">Cocinado por ${esc(cooksTxt(d.cooks))}</div>${d.photo?`<img src="${esc(photoUrl(d))}" alt="">`:''}`).join('')}${adminBtn||''}</div></div>`;
+}
+function vHome(){
+  if(S.phase==='cerrada'){
+    const any=Object.values(S.awards).some(Boolean);
+    app.innerHTML=`<h2 style="font-size:clamp(30px,5vw,44px)">${any?'¡Tenemos campeones!':'La votación terminó'}</h2>
+      <p class="muted">${any?'':'El anfitrión está por revelar a los ganadores. Esta pantalla se actualiza sola.'}</p>
+      <div class="awards">${['j','a','gran'].map(k=>awardHtml(k,S.awards[k])).join('')}</div>`;return}
+  const act=S.phase==='inscripcion'?['#inscribir','Inscribir mi plato','Anónimo: nadie verá quién lo cocinó','pri']:
+    ['#votar',S.phase==='desempate'?'Votar en el desempate':'Votar mis 3 favoritos','Voto secreto · 5, 3 y 1 punto','pri'];
+  app.innerHTML=`<div class="hero"><div>
+    <h2>¡Que gane el mejor y que nos divirtamos todos!</h2>
+    <p class="muted">Cada cocinero inscribe su plato desde su celular y recibe un número para poner junto a la fuente. Durante la noche, cada uno vota a sus tres favoritos. Al final, los campeones aparecen en todos los celulares a la vez.</p>
+    <div class="big"><button class="${act[3]}" data-go="${act[0]}">${act[1]}<small>${act[2]}</small></button></div>
+  </div><div>
+    <div class="stats"><div class="stat"><b>${comp().length}</b><span>platos en competencia</span></div><div class="stat"><b>${S.counts.na}</b><span>votos adultos</span></div><div class="stat"><b>${S.counts.nj}</b><span>votos juveniles</span></div></div>
+    ${S.dishes.some(d=>d.exh)?`<p class="note">Además hay ${S.dishes.filter(d=>d.exh).length} plato campeón de la edición anterior en exhibición (no compite).</p>`:''}
+  </div></div>
+  <div class="rules">
+    <div class="rule"><h3>Jurado adulto · 50 %</h3>Desde los 15 años. Eligen 3 platos: 5, 3 y 1 punto.</div>
+    <div class="rule"><h3>Jurado juvenil · 50 %</h3>Hasta 14 años inclusive. Pesan lo mismo que los adultos, voten cuantos voten.</div>
+    <div class="rule"><h3>Sin trampas</h3>No podés votar tu propio plato ni votar dos veces. Si hay empate, se vota de nuevo entre los finalistas.</div>
+  </div>`;
+}
+
+function vReg(){
+  if(lastTicket){app.innerHTML=`<div class="ticket"><p style="margin:0;font-weight:800">Tu plato es el número</p><div class="num">${esc(lastTicket.num)}</div><h2 style="font-size:28px">${esc(lastTicket.name)}</h2><p>Escribilo en un cartelito y ponelo junto a tu fuente. ${lastTicket.exh?'Está inscripto como campeón anterior, en exhibición (no compite).':'Nadie va a ver tu nombre hasta el final.'}</p><button class="gold" id="hide">Inscribir otro plato</button></div>`;
+    document.getElementById('hide').onclick=()=>{lastTicket=null;render()};return}
+  if(S.phase!=='inscripcion'){app.innerHTML=`<div class="box"><h2>La inscripción está cerrada</h2><p class="muted">Ya se está votando. Si falta un plato, el anfitrión puede reabrir la inscripción.</p></div>`;return}
+  app.innerHTML=`<form class="box" id="f"><h2>Inscribir un plato</h2><p class="muted">Podés inscribir todos los platos que quieras, de a uno.</p>
+    <label for="dn">Nombre del plato</label><input id="dn" required maxlength="60" placeholder="Por ejemplo: Vitel toné de la abuela">
+    <label for="dd">Descripción breve (opcional)</label><textarea id="dd" rows="2" maxlength="160" placeholder="Ingredientes o algo que quieras contar, sin delatarte"></textarea>
+    <label>Foto (opcional)</label><div class="photo-pick"><img id="pv" alt="" hidden><input type="file" id="ph" accept="image/*"></div>
+    <div class="row"><div><label for="c1">¿Quién lo cocinó?</label><input id="c1" required maxlength="40" autocomplete="name" value="${esc(store('l','name')||'')}"></div>
+    <div><label for="c2">Pareja (opcional)</label><input id="c2" maxlength="40" autocomplete="off"></div></div>
+    <p class="note">Tu nombre queda oculto hasta el final. Sirve para que no puedas votar tu propio plato, así que usá el mismo nombre al votar.</p>
+    <label class="check"><input type="checkbox" id="ex"> Es el plato campeón de la edición anterior: se presenta en exhibición y no compite (regla 08)</label>
+    <div class="row" style="margin-top:18px"><button class="pri" type="submit" id="sb">Inscribir plato</button></div></form>`;
+  photoData='';
+  document.getElementById('ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;const pv=document.getElementById('pv');
+    try{let d=await shrink(f,1000,.75);if(d.length>650000)d=await shrink(f,700,.65);photoData=d;pv.src=d;pv.hidden=false}catch(err){toast('No se pudo leer la foto')}};
+  document.getElementById('f').onsubmit=async e=>{e.preventDefault();const sb=document.getElementById('sb');sb.disabled=true;sb.textContent='Guardando…';
+    const c1=document.getElementById('c1').value.trim();
+    try{lastTicket=await api('dish',{name:document.getElementById('dn').value,desc:document.getElementById('dd').value,cooks:[c1,document.getElementById('c2').value],exh:document.getElementById('ex').checked,photo:photoData||undefined});
+      store('l','name',c1);render();poll()}
+    catch(err){toast(err.message);sb.disabled=false;sb.textContent='Inscribir plato'}};
+}
+function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',q))};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+
+function dishCard(d,cls,badge,dis){const p=photoUrl(d);
+  return `<button type="button" class="dish ${cls}" data-id="${esc(d.id)}" ${dis?'disabled':''}><span class="ph">${p?`<img src="${esc(p)}" alt="" loading="lazy">`:esc(d.num)}</span><span class="n">N° ${esc(d.num)}</span>${badge?`<span class="rk">${badge}</span>`:''}<span class="tx"><b>${esc(d.name)}</b>${d.desc?`<span class="muted">${esc(d.desc)}</span>`:''}${dis?'<br><span class="muted">Tu plato: no podés votarlo</span>':''}</span></button>`}
+const resetV=()=>{V={step:0,jury:store('l','jury')||'',voter:store('l','name')||'',picks:[],own:[]}};
+
+function vVote(){
+  const tb=S.phase==='desempate'&&S.tb;
+  if(V.step===9){app.innerHTML=`<div class="ticket"><h2 style="font-size:40px;color:var(--gold)">¡Voto guardado!</h2><p>Tu voto es secreto. Los campeones van a aparecer en la pantalla de inicio cuando el anfitrión los revele.</p><div class="row"><button class="gold" data-go="#inicio">Ir al inicio</button><button id="nx">Votar con otra persona en este celular</button></div></div>`;
+    document.getElementById('nx').onclick=()=>{store('l','name',null);store('l','jury',null);resetV();render()};return}
+  if(!(S.phase==='votacion'||tb)){app.innerHTML=`<div class="box"><h2>${S.phase==='inscripcion'?'Todavía no se vota':'La votación terminó'}</h2><p class="muted">${S.phase==='inscripcion'?'Cuando estén todos los platos, el anfitrión abre la votación. Esta pantalla se actualiza sola.':'Mirá la pantalla de inicio para ver a los campeones.'}</p></div>`;return}
+  if(V.step===0){
+    const onlyJ=tb&&tb.award!=='gran'?tb.award:'';
+    app.innerHTML=`<form class="box" id="f"><h2>${tb?'Desempate: '+esc(AW[tb.award]):'¿Quién vota?'}</h2>
+      <p class="muted">${tb?'Hubo empate. Elegí un solo plato entre los finalistas.':'Elegís tus tres platos favoritos: el 1° suma 5 puntos, el 2° 3 y el 3° 1.'}</p>
+      <label for="vn">Tu nombre</label><input id="vn" required maxlength="40" autocomplete="name" value="${esc(V.voter)}">
+      <p class="note">Si cocinaste, usá el mismo nombre con el que inscribiste tu plato: así se ocultan tus platos.</p>
+      <label>¿Qué edad tenés?</label>
+      <div class="jury"><button type="button" data-j="a" class="${V.jury==='a'?'sel':''}" ${onlyJ==='j'?'disabled':''}>15 o más<small>Jurado adulto</small></button><button type="button" data-j="j" class="${V.jury==='j'?'sel':''}" ${onlyJ==='a'?'disabled':''}>14 o menos<small>Jurado juvenil</small></button></div>
+      ${onlyJ?`<p class="note">Este desempate lo vota solo el jurado ${onlyJ==='a'?'adulto':'juvenil'}.</p>`:''}
+      <div class="row" style="margin-top:18px"><button class="pri" type="submit" id="sb">Ver los platos</button></div></form>`;
+    app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{V.jury=b.dataset.j;app.querySelectorAll('[data-j]').forEach(x=>x.classList.toggle('sel',x===b))});
+    document.getElementById('f').onsubmit=async e=>{e.preventDefault();const n=document.getElementById('vn').value.trim();
+      if(!V.jury||(onlyJ&&V.jury!==onlyJ)){toast(onlyJ?'Este desempate es solo para el jurado '+(onlyJ==='a'?'adulto':'juvenil'):'Elegí tu jurado según tu edad');return}
+      const sb=document.getElementById('sb');sb.disabled=true;
+      try{const m=await api('mine',{name:n});if(m.voted){toast(n+' ya votó'+(tb?' en este desempate':'')+'. Cada persona vota una sola vez.');sb.disabled=false;return}
+        V.voter=n;V.own=m.own;V.picks=[];V.step=1;store('l','name',n);store('l','jury',V.jury);render()}
+      catch(err){toast(err.message);sb.disabled=false}};
+    return}
+  const own=d=>V.own.includes(d.id);
+  const pool=tb?tb.finalists.map(byId).filter(Boolean):comp();
+  const elig=pool.filter(d=>!own(d));const need=tb?1:Math.min(3,elig.length);
+  if(!elig.length){app.innerHTML=`<div class="box"><h2>No hay platos para que votes</h2><p class="muted">Todos los platos ${tb?'finalistas ':''}son tuyos, así que en esta ronda no votás.</p><button data-go="#inicio">Volver</button></div>`;return}
+  app.innerHTML=`<h2 style="font-size:32px">Hola, ${esc(V.voter)}</h2><p class="muted">${tb?'Tocá tu plato favorito entre los finalistas.':'Tocá tus favoritos en orden: el primero es tu 1° (5 pts), después el 2° (3 pts) y el 3° (1 pt). Tocá de nuevo para quitarlo.'}</p>
+    <div class="grid" id="g">${pool.map(d=>{const i=V.picks.indexOf(d.id);return dishCard(d,(i>=0?'r'+i:'')+(own(d)?' own':''),i>=0?(tb?'✓':RK[i]):'',own(d))}).join('')}</div>
+    <div class="bar"><div class="wrap"><div class="picks" id="pk"></div><button id="cancel">Cancelar</button><button class="gold" id="ok">Confirmar voto</button></div></div>`;
+  const upd=()=>{document.getElementById('pk').innerHTML=Array.from({length:need},(_,i)=>{const d=byId(V.picks[i]);return `<span>${tb?'Elegido':RK[i]}: ${d?'N° '+esc(d.num):'—'}</span>`}).join('');
+    document.getElementById('ok').disabled=V.picks.length<need;
+    app.querySelectorAll('.dish').forEach(el=>{const i=V.picks.indexOf(el.dataset.id);el.classList.remove('r0','r1','r2');el.querySelector('.rk')?.remove();if(i>=0){el.classList.add('r'+i);el.insertAdjacentHTML('beforeend',`<span class="rk">${tb?'✓':RK[i]}</span>`)}})};
+  upd();
+  document.getElementById('g').onclick=e=>{const b=e.target.closest('.dish');if(!b||b.disabled)return;const id=b.dataset.id,i=V.picks.indexOf(id);
+    if(i>=0)V.picks.splice(i,1);else if(tb)V.picks=[id];else if(V.picks.length<need)V.picks.push(id);else{toast('Ya elegiste tus 3. Tocá uno para quitarlo.');return}upd()};
+  document.getElementById('cancel').onclick=()=>{resetV();render()};
+  document.getElementById('ok').onclick=async()=>{const b=document.getElementById('ok');b.disabled=true;b.textContent='Enviando…';
+    try{await api('vote',{name:V.voter,jury:V.jury,picks:V.picks});V.step=9;render();poll()}
+    catch(err){toast(err.message);b.disabled=false;b.textContent='Confirmar voto';if(/ya votó|no está abierta/.test(err.message)){resetV();poll().then(render)}}};
+}
+
+/* ---------- anfitrión ---------- */
+async function op(o,extra){try{const r=await api('admin',{pin,op:o,...extra});await poll();await loadR();render();return r}catch(e){toast(e.message);if(e.status===401){pin='';store('s','pin',null);render()}return null}}
+function vAdmin(){
+  if(!pin||!R){
+    app.innerHTML=`<form class="box" id="f"><h2>Panel del anfitrión</h2><p class="muted">La primera vez que entrás, la clave que escribas queda como clave del anfitrión. Usá al menos 4 caracteres y no la compartas.</p><label for="pn">Clave</label><input id="pn" type="password" inputmode="numeric" maxlength="20" required autocomplete="off"><div class="row" style="margin-top:16px"><button class="pri" type="submit" id="sb">Entrar</button></div></form>`;
+    document.getElementById('f').onsubmit=async e=>{e.preventDefault();const p=document.getElementById('pn').value.trim();const sb=document.getElementById('sb');sb.disabled=true;
+      try{const r=await api('admin',{pin:p,op:'login'});pin=p;store('s','pin',p);if(r.created)toast('Clave del anfitrión creada');await loadR();render()}catch(err){toast(err.message);sb.disabled=false}};
+    return}
+  const maxTot=Math.max(0.0001,...R.rows.map(r=>r.tot));
+  const closed=R.phase==='cerrada';
+  app.innerHTML=`
+  <div class="row" style="justify-content:space-between"><h2 style="font-size:34px;flex:1 1 auto">Panel del anfitrión</h2><button id="lock" style="flex:none">Salir del panel</button></div>
+  <div class="sect"><h2>Etapa del torneo</h2><div class="phase">
+    <button data-ph="inscripcion" class="${R.phase==='inscripcion'?'on':''}">1 · Inscripción</button>
+    <button data-ph="votacion" class="${R.phase==='votacion'?'on':''}">2 · Votación</button>
+    <button data-ph="cerrada" class="${closed?'on':''}">3 · Cerrar y premiar</button></div>
+    <div class="stats"><div class="stat"><b>${R.rows.length}</b><span>platos compiten</span></div><div class="stat"><b>${R.na}</b><span>votos adultos</span></div><div class="stat"><b>${R.nj}</b><span>votos juveniles</span></div></div>
+    ${R.tb?`<div class="box" style="margin-top:14px;max-width:none"><h3 style="font-size:24px">Desempate: ${esc(AW[R.tb.award])}</h3><p class="muted">Finalistas: ${R.tb.finalists.map(id=>{const d=R.rows.find(x=>x.id===id);return d?'N° '+esc(d.num)+' '+esc(d.name):''}).join(' · ')}</p><p>Votaron ${R.tb.n} personas (${R.tb.na} adultos, ${R.tb.nj} juveniles).</p><div class="row"><button class="pri" id="tbClose">Cerrar desempate</button><button id="tbCancel">Cancelar desempate</button></div></div>`:''}
+  </div>
+  ${closed?`<div class="sect"><h2>Premios oficiales</h2>
+    <p class="note">Cuando tocás "Revelar", el premio aparece en todos los celulares a la vez. Recomendado: Juvenil, después Adultos y al final el Gran Campeón.</p>
+    ${(R.na&&!R.nj)||(!R.na&&R.nj)?`<p class="note">Solo votó el jurado ${R.na?'adulto':'juvenil'}, así que el resultado combinado sale únicamente de ese jurado.</p>`:''}
+    <div class="awards">${['j','a','gran'].map(k=>{const ids=R.winners[k];const tie=R.ties.includes(k);
+      if(!ids.length)return awardHtml(k,null,'<p class="note" style="color:#fff">Sin votos.</p>');
+      if(tie)return awardHtml(k,null,`<p style="font-weight:800">Hay empate entre ${ids.length} platos.</p><button data-tb="${k}">Desempatar (regla 10)</button>`);
+      if(!R.revealed[k])return awardHtml(k,null,`<button data-rv="${k}">Revelar a todos</button>`);
+      return awardHtml(k,ids.map(id=>R.rows.find(x=>x.id===id)).filter(Boolean),`<button data-hide="${k}">Ocultar otra vez</button>`)}).join('')}</div>
+  </div>`:''}
+  <div class="sect"><h2>Tabla de puntos</h2>
+    <p class="note">El % final pondera 50 % adultos y 50 % juveniles, sin importar cuántos voten en cada jurado.</p>
+    <div class="scroll"><table class="tbl"><thead><tr><th>N°</th><th>Plato</th>${showAuthors?'<th>Cocinó</th>':''}<th>Adultos</th><th>Juveniles</th><th>Final</th><th></th></tr></thead><tbody>
+    ${R.rows.map(r=>`<tr><td><b>${esc(r.num)}</b></td><td>${esc(r.name)}</td>${showAuthors?`<td>${esc(cooksTxt(r.cooks))}</td>`:''}<td>${r.a} pts</td><td>${r.j} pts</td><td style="min-width:110px"><b>${(r.tot*100).toFixed(1)} %</b><div class="meter"><i style="width:${(r.tot/maxTot*100).toFixed(1)}%"></i></div></td><td><button data-del="${esc(r.id)}" data-n="${esc(r.num)}">Quitar</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted">Todavía no hay platos inscriptos.</td></tr>'}
+    ${R.exh.map(d=>`<tr><td><b>${esc(d.num)}</b></td><td>${esc(d.name)} <span class="muted">(exhibición, no compite)</span></td>${showAuthors?`<td>${esc(cooksTxt(d.cooks))}</td>`:''}<td colspan="3"></td><td><button data-del="${esc(d.id)}" data-n="${esc(d.num)}">Quitar</button></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="row" style="margin-top:12px"><button id="auth">${showAuthors?'Ocultar':'Mostrar'} quién cocinó cada plato</button><button id="rf">Actualizar</button></div>
+  </div>
+  <div class="sect"><h2>Votos emitidos</h2>
+    <p class="note">Se ve quién votó, no a quién votó. Podés anular un voto si alguien votó dos veces con otro nombre.</p>
+    <table class="tbl"><tbody>${R.voters.map(v=>`<tr><td>${esc(v.voter)}</td><td class="muted">${v.jury==='a'?'Adulto':'Juvenil'}</td><td style="text-align:right"><button data-dv="${esc(v.key)}" data-vn="${esc(v.voter)}">Anular</button></td></tr>`).join('')||'<tr><td class="muted">Nadie votó todavía.</td></tr>'}</tbody></table>
+  </div>
+  <div class="sect"><h2>Herramientas</h2><div class="row"><button id="bk">Copiar respaldo</button><button id="nw" class="pri">Empezar de cero</button></div>
+    <p class="note">El respaldo copia todos los datos como texto, por si querés guardarlos de recuerdo.</p></div>`;
+  const $=id=>document.getElementById(id);
+  $('lock').onclick=()=>{pin='';R=null;store('s','pin',null);showAuthors=false;location.hash='#inicio'};
+  $('auth').onclick=()=>{showAuthors=!showAuthors;render()};
+  $('rf').onclick=async()=>{await poll();await loadR();render()};
+  app.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const p=b.dataset.ph;if(p===R.phase)return;
+    if(p==='cerrada')modal('<h3 style="font-size:24px">¿Cerrar la votación?</h3><p>Nadie más va a poder votar y vas a ver a los campeones.</p>',()=>op('phase',{phase:p}),'Cerrar votación');
+    else op('phase',{phase:p})});
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>modal(`<h3 style="font-size:24px">¿Quitar el plato N° ${esc(b.dataset.n)}?</h3><p>Sus puntos también se descartan.</p>`,()=>op('delDish',{id:b.dataset.del}),'Quitar',true));
+  app.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>modal(`<h3 style="font-size:24px">¿Anular el voto de ${esc(b.dataset.vn)}?</h3><p>Esa persona podrá volver a votar.</p>`,()=>op('delVote',{key:b.dataset.dv}),'Anular',true));
+  app.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>op('reveal',{award:b.dataset.rv,on:true}));
+  app.querySelectorAll('[data-hide]').forEach(b=>b.onclick=()=>op('reveal',{award:b.dataset.hide,on:false}));
+  app.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>modal(`<h3 style="font-size:24px">Abrir desempate</h3><p>Todos vuelven a votar, eligiendo un solo plato entre los finalistas de "${esc(AW[b.dataset.tb])}".</p>`,()=>op('startTb',{award:b.dataset.tb}),'Abrir desempate'));
+  if($('tbCancel'))$('tbCancel').onclick=()=>op('cancelTb');
+  if($('tbClose'))$('tbClose').onclick=async()=>{const r=await op('closeTb');
+    if(r?.status==='tied'){modal('<h3 style="font-size:24px">Sigue el empate</h3><p>Los finalistas volvieron a empatar. Podés declararlos campeones compartidos o hacer otra ronda.</p>',()=>op('closeTb',{resolve:'shared'}),'Campeones compartidos');
+      const again=document.createElement('button');again.textContent='Otra ronda';again.onclick=()=>{layer.innerHTML='';op('closeTb',{resolve:'again'})};$('mOk').before(again)}
+    else if(r?.status==='done')toast('Desempate resuelto: ya podés revelar el premio')};
+  $('bk').onclick=async()=>{const d=await api('admin',{pin,op:'export'}).catch(e=>{toast(e.message)});if(!d)return;const t=JSON.stringify(d);
+    try{await navigator.clipboard.writeText(t);toast('Respaldo copiado')}catch(e){modal(`<h3 style="font-size:22px">Copiá este texto</h3><textarea rows="6" readonly>${esc(t)}</textarea>`,()=>{},'Listo')}};
+  $('nw').onclick=()=>modal('<h3 style="font-size:24px">¿Empezar de cero?</h3><p>Se borran todos los platos, fotos y votos. La clave se mantiene. Escribí BORRAR para confirmar.</p><input id="cf" autocomplete="off">',()=>op('reset',{confirm:$('cf').value}),'Borrar todo',true);
+}
+
+document.body.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go}});
+addEventListener('hashchange',async()=>{if(route()!=='votar'||V.step===9)resetV();lastTicket=null;window.scrollTo(0,0);if(route()==='anfitrion'&&pin&&!R)await loadR();render()});
+resetV();render();
+(async()=>{if(route()==='anfitrion'&&pin)await loadR();await poll()})();
+setInterval(()=>{if(!document.hidden)poll()},4000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+}
+</script>
+</body>
+</html>
